@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Radio 95 Online</title>
+
+<style>
+*
+    radio-player h2{
+    color:#ffcc00;
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+.controls button{
+    padding:12px 25px;
+    border:none;
+    background:#ffcc00;
+    color:#000;
+    font-size:16px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* VOLUME */
+.controls input{
+    width:100%;
+    margin-top:15px;
+}
+
+/* EQUALIZER */
+.equalizer{
+    display:flex;
+    justify-content:center;
+    gap:5px;
+    margin:20px 0;
+}
+
+.equalizer span{
+    width:5px;
+    height:20px;
+    background:#ffcc00;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.equalizer span:nth-child(2){ animati…
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>Link Radio 95</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Presenters</a></li>
+        <li><a href="#">Blog</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="radio-player">
+
+<h2>🔴 Hamada FM 91.3 LIVE</h2>
+
+<audio id="radioPlayer" preload="none">
+    <source src="http://master.shoutcast.com:8000/hamada931/;" type="audio/mpeg">
+</audio>
+
+<!-- Album Art -->
+<img id="cover" src="https://via.placeholder.com/200x200?text=Hamada+FM" />
+
+<!-- Now Playing -->
+<h3 id="nowPlaying">Loading...</h3>
+
+<!-- Listener Count -->
+<p id="listeners">Listeners: --</p>
+
+<!-- Equalizer -->
+<div class="equalizer">
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+    <button onclick="togglePlay()" id="playBtn">▶ Play</button>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+</div>
+
+<p id="status">🔴 OFF AIR</p>
+
+</div>
+
+<!-- PROGRAMS -->
+<section>
+    <h2 class="section-title">Our Programs</h2>
+    <div class="programs">
+        <div class="card">
+            <h3>Morning Energy</h3>
+            <p>Start your day with motivation and trending music.</p>
+        </div>
+        <div class="card">
+            <h3>Link Podcast</h3>
+            <p> updates, gist and hot hits.</p>
+        </div>
+        <div class="card">
+            <h3>Night Vibes</h3>
+            <p>Relax with cool music and late-night discussions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRESENTERS -->
+<section>
+    <h2 class="section-title">Our Presenters</h2>
+    <div class="presenters">
+        <div class="presenter">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <h4>Randon h</h4>
+        </div>
+        <div class="presenter">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <h4>Umar Ridwan</h4>
+        </div>
+        <div class="presenter">
+            <img src="https://randomuser.me/api/portraits/men/55.jpg">
+            <h4>MC Vibe</h4>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG -->
+<section>
+    <h2 class="section-title">Latest News</h2>
+    <div class="blog">
+        <div class="card">
+            <h3>Top 10 Naija Songs</h3>
+            <p>Check out trending hits this week.</p>
+        </div>
+        <div class="card">
+            <h3>Studio Upgrade</h3>
+            <p>We just upgraded our broadcasting system.</p>
+        </div>
+        <div class="card">
+            <h3>Exclusive Interview</h3>
+            <p>Celebrity guest live this weekend.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Link Radio 95 | All Rights Reserved</p>
+</footer>
+
+<script>
+    let player = document.getElementById("radioPlayer");
+let btn = document.getElementById("playBtn");
+let statusText = document.getElementById("status");
+let volume = document.getElementById("volume");
+
+player.volume = 0.7;
+
+/* PLAY / PAUSE */
+function togglePlay(){
+    if(player.paused){
+        player.play();
+        btn.innerHTML = "⏸ Pause";
+        statusText.innerHTML = "🟢 LIVE NOW";
+    } else {
+        player.pause();
+        btn.innerHTML = "▶ Play";
+        statusText.innerHTML = "🔴 OFF AIR";
+    }
+}
+
+/* VOLUME CONTROL */
+volume.addEventListener("input", function(){
+    player.volume = this.value;
+});
+
+/* AUTO RECONNECT */
+player.addEventListener("error", function(){
+    statusText.innerHTML = "⚠️ Reconnecting...";
+    setTimeout(() => {
+        player.load();
+        player.play();
+    }, 3000);
+});
+
+/* AUTO STATUS DETECTION */
+player.addEventListener("playing", () => {
+    statusText.innerHTML = "🟢 LIVE NOW";
+});
+
+player.addEventListener("pause", () => {
+    statusText.innerHTML = "🔴 OFF AIR";
+});
+    </script>
+
+</body>
+</html>
